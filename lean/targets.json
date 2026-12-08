@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-234754-6C72-HircheArimotoInformationCombiningConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $\\alpha>0$, $\\alpha\\ne1$, define\n$$k_\\alpha^A(p)=(p^\\alpha+(1-p)^\\alpha)^{1/\\alpha},\\qquad 0\\le p\\le\\tfrac12,$$\nand let $\\delta_\\alpha=2^{(1-\\alpha)/\\alpha}$ and $I_\\alpha=[\\min(1,\\delta_\\alpha),\\max(1,\\delta_\\alpha)]$. Let $(k_\\alpha^A)^{-1}$ be the inverse of $k_\\alpha^A$ on this probability half interval, and let $p\\star q=p(1-q)+(1-p)q$. Set\n$$G_\\alpha(x,y)=k_\\alpha^A\\bigl((k_\\alpha^A)^{-1}(x)\\star(k_\\alpha^A)^{-1}(y)\\bigr),\\qquad x,y\\in I_\\alpha.$$\nProve that there exists a real $\\hat\\alpha$ with $1<\\hat\\alpha<1.5783$ such that\n\n- for every real $0<\\alpha<1$ and every fixed $y\\in I_\\alpha$, $x\\mapsto G_\\alpha(x,y)$ is convex on $I_\\alpha$;\n- for every real $1<\\alpha\\le\\hat\\alpha$ and every fixed $y\\in I_\\alpha$, $x\\mapsto G_\\alpha(x,y)$ is concave on $I_\\alpha$.\n\nBy symmetry, these conditions also hold in $y$ for every fixed $x\\in I_\\alpha$.",
+          "title": "Arimoto information combining convexity and concavity (Hirche, Conjecture IV.6)",
+          "value": "The separate curvature of the binary Arimoto combining coordinate supplies the hypothesis of Hirche’s sharp BSC and BEC information-combining bounds (Theorems IV.1–IV.2) over the two order ranges."
+        },
+        "zh": {
+          "statement": "对实数 $\\alpha>0$ 且 $\\alpha\\ne1$，定义\n$$k_\\alpha^A(p)=(p^\\alpha+(1-p)^\\alpha)^{1/\\alpha},\\qquad 0\\le p\\le\\tfrac12,$$\n令 $\\delta_\\alpha=2^{(1-\\alpha)/\\alpha}$，$I_\\alpha=[\\min(1,\\delta_\\alpha),\\max(1,\\delta_\\alpha)]$。记 $(k_\\alpha^A)^{-1}$ 为 $k_\\alpha^A$ 在该半概率区间上的反函数，并令 $p\\star q=p(1-q)+(1-p)q$。设\n$$G_\\alpha(x,y)=k_\\alpha^A\\bigl((k_\\alpha^A)^{-1}(x)\\star(k_\\alpha^A)^{-1}(y)\\bigr),\\qquad x,y\\in I_\\alpha.$$\n证明存在实数 $\\hat\\alpha$ 满足 $1<\\hat\\alpha<1.5783$，使得\n\n- 对任意实数 $0<\\alpha<1$ 及任意固定的 $y\\in I_\\alpha$，映射 $x\\mapsto G_\\alpha(x,y)$ 在 $I_\\alpha$ 上为凸函数；\n- 对任意实数 $1<\\alpha\\le\\hat\\alpha$ 及任意固定的 $y\\in I_\\alpha$，映射 $x\\mapsto G_\\alpha(x,y)$ 在 $I_\\alpha$ 上为凹函数。\n\n由对称性，对任意固定的 $x\\in I_\\alpha$，以上性质也分别成立于变量 $y$。",
+          "title": "Arimoto 信息合并的凸性与凹性（Hirche 猜想 IV.6）",
+          "value": "二元 Arimoto 合并坐标的分别凸凹性质为 Hirche 定理 IV.1–IV.2 中二元对称信道与二元擦除信道达到的最优信息合并界提供所需的假设，覆盖猜想中的两段阶数范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche"
+        ],
+        "locator": "§IV-A, Conjecture IV.6, Eq. (47), PDF p. 6. Definitions (10), (23), (24) and separate curvature in Theorems IV.1–IV.2, pp. 2–4.",
+        "path": "README.md",
+        "prior_credit": "Hirche’s Lemma IV.3 attributes separate convexity for orders at least 2 to Hsu, Asoodeh, Salamatian and Calmon. Lemma IV.4 reports numerically verified counterexamples on (1.58,1.97). Rioul and Béguinot (2025 preprint, Proposition 1 and Remark 6) identify 3/2 as a threshold using a numerical sign check. The pinned TrureTuring theorem gives a uniform analytic formal proof of Conjecture IV.6 with witness 3/2, including all fixed second coordinates and endpoints. Later analytic literature and bibliographic priority remain incompletely surveyed.",
+        "revision": "b0adc057dd831e83d78c63f6e99efac59fbc53a8",
+        "sha256": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079"
+      },
+      "state": "preparing",
+      "target_digest": "1099ec4c6257209b34d90d442ada93011c73fddbf8321f46eff0cf4a2958eece"
+    }
+  }
 }
