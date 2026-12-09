@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "arimoto-coordinate",
+      "conclusion": "This is the unconditioned binary specialization of Eqs. (10) and (23).",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "For every admissible real order and every p in the closed probability half interval.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "interval-and-inverse",
+      "conclusion": "The ordered closed range and the inverse on it implement Eq. (23).",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "For every admissible real order the inverse is on the same probability branch.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "binary-convolution",
+      "conclusion": "The convolution agrees with Section II and is symmetric in p and q.",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "For the two inverse probabilities in the binary half interval.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "combining-function",
+      "conclusion": "The inverse-convolve-coordinate composition implements Eqs. (24) and (47).",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "For every admissible order and every x and y in I_alpha.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "existential-threshold",
+      "conclusion": "The rational quotient 15783/10000 is the exact decimal bound in Conjecture IV.6.",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "One shared real threshold is quantified before the two curvature clauses.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "convexity",
+      "conclusion": "The x slice is convex on the entire closed interval. Theorems IV.1–IV.2 specify convexity in one variable for every fixed value of the other. ConvexOn and ConcaveOn express the weak two-point inequalities. Commutativity of binary convolution gives the same property with the variables interchanged.",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "For every real order strictly between zero and one and every fixed y in I_alpha.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+      "clause": "concavity",
+      "conclusion": "The x slice is concave on the entire closed interval. Theorems IV.1–IV.2 specify convexity in one variable for every fixed value of the other. ConvexOn and ConcaveOn express the weak two-point inequalities. Commutativity of binary convolution gives the same property with the variables interchanged.",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+      "quantifiers": "For every real order above one up to and including the same threshold and every fixed y in I_alpha.",
+      "scope_and_credit": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5bfcd86131eec497919d65e7f09e6022367f3a948073dafc1159b35df6f7b7e",
+  "repository": "lean4human/L4H-20261208-234754-6C72-HircheArimotoInformationCombiningConvexity",
+  "reviewer_operation": "site-review-kEFCt5Aq3NoeaJe67Ec9ETbKR2gUv0avx0kB-vPWU18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Christoph Hirche, Rényi Bounds on Information Combining, arXiv:2004.14408v1 (29 April 2020), §IV-A, Conjecture IV.6, Eq. (47), PDF p. 6. Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval. The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order. Theorems IV.1–IV.2 specify convexity in one variable for every fixed value of the other. ConvexOn and ConcaveOn express the weak two-point inequalities. Commutativity of binary convolution gives the same property with the variables interchanged. Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included. Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+  "source_digest": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079",
+  "target_id": "proposition"
+}
