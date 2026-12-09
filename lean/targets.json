@@ -24,6 +24,30 @@
           "value": "二元 Arimoto 合并坐标的分别凸凹性质为 Hirche 定理 IV.1–IV.2 中二元对称信道与二元擦除信道达到的最优信息合并界提供所需的假设，覆盖猜想中的两段阶数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+        "correspondence": {
+          "conclusion": "Theorems IV.1–IV.2 specify convexity in one variable for every fixed value of the other. ConvexOn and ConcaveOn express the weak two-point inequalities. Commutativity of binary convolution gives the same property with the variables interchanged.",
+          "correspondence": "The English statement, Chinese translation and Lean expression preserve the single threshold, both ranges, both interval endpoints and every fixed second coordinate.",
+          "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+          "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+          "reviewer": "site-review-kEFCt5Aq3NoeaJe67Ec9ETbKR2gUv0avx0kB-vPWU18",
+          "scope": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+          "source_statement": "Christoph Hirche, Rényi Bounds on Information Combining, arXiv:2004.14408v1 (29 April 2020), §IV-A, Conjecture IV.6, Eq. (47), PDF p. 6."
+        },
+        "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+        "domains": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+        "evidence": {
+          "audit_sha256": "d588a4f9fb49a180a2563b692bbdef6dc36f5addc59aee79dc47406b98c4198f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5bfcd86131eec497919d65e7f09e6022367f3a948073dafc1159b35df6f7b7e"
+        },
+        "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+        "preparer": "site-publication-b0adc057dd831e83d78c63f6e99efac59fbc53a8",
+        "reviewer": "site-review-kEFCt5Aq3NoeaJe67Ec9ETbKR2gUv0avx0kB-vPWU18",
+        "source_sha256": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079",
+        "target_digest": "1099ec4c6257209b34d90d442ada93011c73fddbf8321f46eff0cf4a2958eece"
+      },
       "source": {
         "authors": [
           "Christoph Hirche"
@@ -34,7 +58,7 @@
         "revision": "b0adc057dd831e83d78c63f6e99efac59fbc53a8",
         "sha256": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1099ec4c6257209b34d90d442ada93011c73fddbf8321f46eff0cf4a2958eece"
     }
   }
