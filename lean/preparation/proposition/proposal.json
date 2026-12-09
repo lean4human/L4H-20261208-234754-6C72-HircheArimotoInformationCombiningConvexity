@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "k_\\alpha^A(p)=(p^\\alpha+(1-p)^\\alpha)^{1/\\alpha}",
+      "id": "arimoto-coordinate",
+      "lean_fragment": "(p ^ α + (1 - p) ^ α) ^ (1 / α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_\\alpha=[\\min(1,\\delta_\\alpha),\\max(1,\\delta_\\alpha)]",
+      "id": "interval-and-inverse",
+      "lean_fragment": "Icc (min 1 (HircheArimoto.delta α)) (max 1 (HircheArimoto.delta α))\n\n/-- The inverse on the binary probability half interval. -/\nnoncomputable def HircheArimoto.kInv (α : ℝ) : ℝ → ℝ :=\n  Function.invFunOn (HircheArimoto.k α) (Icc 0 (1 / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p\\star q=p(1-q)+(1-p)q",
+      "id": "binary-convolution",
+      "lean_fragment": "def HircheArimoto.star (p q : ℝ) : ℝ := p * (1 - q) + (1 - p) * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G_\\alpha(x,y)=k_\\alpha^A\\bigl((k_\\alpha^A)^{-1}(x)\\star(k_\\alpha^A)^{-1}(y)\\bigr)",
+      "id": "combining-function",
+      "lean_fragment": "HircheArimoto.k α\n    (HircheArimoto.star (HircheArimoto.kInv α x) (HircheArimoto.kInv α y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a real $\\hat\\alpha$ with $1<\\hat\\alpha<1.5783$",
+      "id": "existential-threshold",
+      "lean_fragment": "∃ αhat : ℝ, 1 < αhat ∧ αhat < (15783 : ℝ) / 10000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $0<\\alpha<1$ and every fixed $y\\in I_\\alpha$, $x\\mapsto G_\\alpha(x,y)$ is convex",
+      "id": "convexity",
+      "lean_fragment": "(∀ α : ℝ, 0 < α → α < 1 → ∀ y ∈ HircheArimoto.I α,\n      ConvexOn ℝ (HircheArimoto.I α) (fun x => HircheArimoto.G α x y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $1<\\alpha\\le\\hat\\alpha$ and every fixed $y\\in I_\\alpha$, $x\\mapsto G_\\alpha(x,y)$ is concave",
+      "id": "concavity",
+      "lean_fragment": "(∀ α : ℝ, 1 < α → α ≤ αhat → ∀ y ∈ HircheArimoto.I α,\n      ConcaveOn ℝ (HircheArimoto.I α) (fun x => HircheArimoto.G α x y))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0adc057dd831e83d78c63f6e99efac59fbc53a8",
+  "reading": {
+    "en": {
+      "contribution": "The target states both curvature ranges of Conjecture IV.6 for all permitted real orders, with one existential threshold and the full closed Arimoto interval.",
+      "credit": "Christoph Hirche proposed Conjecture IV.6 in 2020. Rioul and Béguinot identified 3/2 by a numerical sign check. The pinned TrureTuring theorem proves the whole conjecture with that witness.",
+      "motivation": "Separate curvature supplies the hypotheses for the sharp BSC and BEC bounds for Arimoto conditional Rényi entropy in Theorems IV.1–IV.2.",
+      "statement": "For real $\\alpha>0$, $\\alpha\\ne1$, define\n$$k_\\alpha^A(p)=(p^\\alpha+(1-p)^\\alpha)^{1/\\alpha},\\qquad 0\\le p\\le\\tfrac12,$$\nand let $\\delta_\\alpha=2^{(1-\\alpha)/\\alpha}$ and $I_\\alpha=[\\min(1,\\delta_\\alpha),\\max(1,\\delta_\\alpha)]$. Let $(k_\\alpha^A)^{-1}$ be the inverse of $k_\\alpha^A$ on this probability half interval, and let $p\\star q=p(1-q)+(1-p)q$. Set\n$$G_\\alpha(x,y)=k_\\alpha^A\\bigl((k_\\alpha^A)^{-1}(x)\\star(k_\\alpha^A)^{-1}(y)\\bigr),\\qquad x,y\\in I_\\alpha.$$\nProve that there exists a real $\\hat\\alpha$ with $1<\\hat\\alpha<1.5783$ such that\n\n- for every real $0<\\alpha<1$ and every fixed $y\\in I_\\alpha$, $x\\mapsto G_\\alpha(x,y)$ is convex on $I_\\alpha$;\n- for every real $1<\\alpha\\le\\hat\\alpha$ and every fixed $y\\in I_\\alpha$, $x\\mapsto G_\\alpha(x,y)$ is concave on $I_\\alpha$.\n\nBy symmetry, these conditions also hold in $y$ for every fixed $x\\in I_\\alpha$.",
+      "title": "Arimoto information combining convexity and concavity (Hirche, Conjecture IV.6)"
+    },
+    "zh": {
+      "contribution": "该命题覆盖猜想 IV.6 的两段实数阶数范围，保留共同的存在性阈值以及整个闭 Arimoto 区间。",
+      "credit": "Christoph Hirche 于 2020 年提出猜想 IV.6。Rioul 与 Béguinot 用数值符号检验给出阈值 3/2。TrureTuring 的固定定理用该见证证明完整猜想。",
+      "motivation": "分别凸凹性为定理 IV.1–IV.2 中 Arimoto 条件 Rényi 熵的二元对称信道与二元擦除信道最优界提供假设。",
+      "statement": "对实数 $\\alpha>0$ 且 $\\alpha\\ne1$，定义\n$$k_\\alpha^A(p)=(p^\\alpha+(1-p)^\\alpha)^{1/\\alpha},\\qquad 0\\le p\\le\\tfrac12,$$\n令 $\\delta_\\alpha=2^{(1-\\alpha)/\\alpha}$，$I_\\alpha=[\\min(1,\\delta_\\alpha),\\max(1,\\delta_\\alpha)]$。记 $(k_\\alpha^A)^{-1}$ 为 $k_\\alpha^A$ 在该半概率区间上的反函数，并令 $p\\star q=p(1-q)+(1-p)q$。设\n$$G_\\alpha(x,y)=k_\\alpha^A\\bigl((k_\\alpha^A)^{-1}(x)\\star(k_\\alpha^A)^{-1}(y)\\bigr),\\qquad x,y\\in I_\\alpha.$$\n证明存在实数 $\\hat\\alpha$ 满足 $1<\\hat\\alpha<1.5783$，使得\n\n- 对任意实数 $0<\\alpha<1$ 及任意固定的 $y\\in I_\\alpha$，映射 $x\\mapsto G_\\alpha(x,y)$ 在 $I_\\alpha$ 上为凸函数；\n- 对任意实数 $1<\\alpha\\le\\hat\\alpha$ 及任意固定的 $y\\in I_\\alpha$，映射 $x\\mapsto G_\\alpha(x,y)$ 在 $I_\\alpha$ 上为凹函数。\n\n由对称性，对任意固定的 $x\\in I_\\alpha$，以上性质也分别成立于变量 $y$。",
+      "title": "Arimoto 信息合并的凸性与凹性（Hirche 猜想 IV.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-234754-6C72-HircheArimotoInformationCombiningConvexity",
+  "review_scope": {
+    "boundary_cases": "Both coordinate endpoints are included. The two threshold inequalities are strict. The order zero and the singular order one are excluded. The upper endpoint of the concavity range is included.",
+    "correspondence": {
+      "conclusion": "Theorems IV.1–IV.2 specify convexity in one variable for every fixed value of the other. ConvexOn and ConcaveOn express the weak two-point inequalities. Commutativity of binary convolution gives the same property with the variables interchanged.",
+      "correspondence": "The English statement, Chinese translation and Lean expression preserve the single threshold, both ranges, both interval endpoints and every fixed second coordinate.",
+      "definitions": "Equation (10) and Eq. (23) with trivial side information give the binary real-power Arimoto coordinate. Equation (23) gives its uniform-input value delta and (24) gives the two-coordinate composition. Section II defines the binary convolution. Function.invFunOn selects the inverse on the half-probability interval.",
+      "hypotheses": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+      "reviewer": "site-review-kEFCt5Aq3NoeaJe67Ec9ETbKR2gUv0avx0kB-vPWU18",
+      "scope": "Hirche is the proposer of the existential conjecture. Remark IV.5 and §VI concern additional order ranges. Conjecture IV.18 uses the distinct Cachin entropy coordinate. Rioul and Béguinot (HAL v1, Proposition 1 and Remark 6) gave numerical evidence for the witness 3/2. The pinned TrureTuring theorem proves both full ranges.",
+      "source_statement": "Christoph Hirche, Rényi Bounds on Information Combining, arXiv:2004.14408v1 (29 April 2020), §IV-A, Conjecture IV.6, Eq. (47), PDF p. 6."
+    },
+    "dependencies": "The Lean file uses real powers on nonnegative bases, a restricted inverse and Mathlib's ConvexOn and ConcaveOn. The curvature assertions have no assumptions on the sign of a derivative or the shape of a slice.",
+    "domains": "The shared threshold and all orders are real. The probability branch is [0,1/2]. The fixed and varying Arimoto coordinates belong to I_alpha, the closed interval with endpoints 1 and delta_alpha in increasing order.",
+    "nonvacuity": "On [0,1/2] the coordinate is continuous and strictly increasing when 0 < alpha < 1 and strictly decreasing when alpha > 1. The endpoint values are 1 and delta_alpha and are different at every allowed order. The inverse is therefore well defined throughout I_alpha. The permitted threshold interval contains 3/2.",
+    "preparer": "site-publication-b0adc057dd831e83d78c63f6e99efac59fbc53a8",
+    "reviewer": "site-review-kEFCt5Aq3NoeaJe67Ec9ETbKR2gUv0avx0kB-vPWU18",
+    "source_sha256": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079",
+    "target_digest": "1099ec4c6257209b34d90d442ada93011c73fddbf8321f46eff0cf4a2958eece"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche"
+    ],
+    "locator": "§IV-A, Conjecture IV.6, Eq. (47), PDF p. 6. Definitions (10), (23), (24) and separate curvature in Theorems IV.1–IV.2, pp. 2–4.",
+    "path": "README.md",
+    "prior_credit": "Hirche’s Lemma IV.3 attributes separate convexity for orders at least 2 to Hsu, Asoodeh, Salamatian and Calmon. Lemma IV.4 reports numerically verified counterexamples on (1.58,1.97). Rioul and Béguinot (2025 preprint, Proposition 1 and Remark 6) identify 3/2 as a threshold using a numerical sign check. The pinned TrureTuring theorem gives a uniform analytic formal proof of Conjecture IV.6 with witness 3/2, including all fixed second coordinates and endpoints. Later analytic literature and bibliographic priority remain incompletely surveyed.",
+    "revision": "b0adc057dd831e83d78c63f6e99efac59fbc53a8",
+    "sha256": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079"
+  },
+  "source_digest": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079",
+  "sources": {
+    "README.md": {
+      "sha256": "7576b54ec792b454c37285adb9cbeaf319021f79070f1e5062837ccc47895079"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Function\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen Set\n\n/-- Binary Arimoto coordinate of order α. -/\nnoncomputable def HircheArimoto.k (α p : ℝ) : ℝ := (p ^ α + (1 - p) ^ α) ^ (1 / α)\n\n/-- The value at the uniform binary distribution. -/\nnoncomputable def HircheArimoto.delta (α : ℝ) : ℝ := (2 : ℝ) ^ ((1 - α) / α)\n\n/-- The closed range of the coordinate on [0, 1/2]. -/\ndef HircheArimoto.I (α : ℝ) : Set ℝ :=\n  Icc (min 1 (HircheArimoto.delta α)) (max 1 (HircheArimoto.delta α))\n\n/-- The inverse on the binary probability half interval. -/\nnoncomputable def HircheArimoto.kInv (α : ℝ) : ℝ → ℝ :=\n  Function.invFunOn (HircheArimoto.k α) (Icc 0 (1 / 2))\n\n/-- Binary convolution. -/\ndef HircheArimoto.star (p q : ℝ) : ℝ := p * (1 - q) + (1 - p) * q\n\n/-- Combining in the Arimoto coordinate. -/\nnoncomputable def HircheArimoto.G (α x y : ℝ) : ℝ :=\n  HircheArimoto.k α\n    (HircheArimoto.star (HircheArimoto.kInv α x) (HircheArimoto.kInv α y))\n\n/-- Hirche (2020), Conjecture IV.6, with the existential threshold. -/\ndef wishpool_target_prop : Prop :=\n  ∃ αhat : ℝ, 1 < αhat ∧ αhat < (15783 : ℝ) / 10000 ∧\n    (∀ α : ℝ, 0 < α → α < 1 → ∀ y ∈ HircheArimoto.I α,\n      ConvexOn ℝ (HircheArimoto.I α) (fun x => HircheArimoto.G α x y)) ∧\n    (∀ α : ℝ, 1 < α → α ≤ αhat → ∀ y ∈ HircheArimoto.I α,\n      ConcaveOn ℝ (HircheArimoto.I α) (fun x => HircheArimoto.G α x y))\n",
+    "state": "preparing",
+    "target_digest": "1099ec4c6257209b34d90d442ada93011c73fddbf8321f46eff0cf4a2958eece"
+  },
+  "target_id": "proposition"
+}
